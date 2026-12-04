@@ -1493,7 +1493,7 @@
           lo: vehicles * (fixed + tax.low),
           typ: vehicles * (fixed + tax.typical),
           hi: vehicles * (fixed + tax.high),
-          note: `Each vehicle: $${D.fl.initReg.value} initial registration + $${D.fl.title.value.toFixed(2)} electronic title + $${D.fl.plate.value} plate, plus weight tax $${tax.low.toFixed(2)} / $${tax.typical.toFixed(2)} / $${tax.high.toFixed(2)}. ${tax.caveat}`,
+          note: `Each vehicle: $${D.fl.initReg.value} initial registration + $${D.fl.title.value.toFixed(2)} electronic title + $${D.fl.plate.value} plate, plus weight tax $${tax.low.toFixed(2)} / $${tax.typical.toFixed(2)} / $${tax.high.toFixed(2)}. ${tax.caveat} ${D.fl.initReg.caveat}`,
           sources: [source(D.fl.initReg), source(D.fl.title), source(D.fl.plate), source(tax)]
         }));
       } else if (A.veh === '0') {

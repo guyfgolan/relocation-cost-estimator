@@ -501,6 +501,7 @@
   "initReg": {
    "value": 225,
    "label": "FL initial registration fee (per vehicle new to FL)",
+   "caveat": "The $225 initial registration fee has legal exemptions, so it may not apply to every vehicle. Confirm with your county tax collector.",
    "source": "FLHSMV fee schedule",
    "url": "https://www.flhsmv.gov/motor-vehicles-tags-titles/fees/",
    "asOf": "2026-10-22",

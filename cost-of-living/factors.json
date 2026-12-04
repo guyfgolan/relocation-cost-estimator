@@ -2878,7 +2878,9 @@
     "asOf": "2026",
     "retrieved": "2026-10-23",
     "unit": "USD",
-    "value": 51411
+    "value": 51411,
+    "schoolValue": 25000,
+    "note": "2026 combined homestead exemption is $51,411. The first $25,000 applies to every levy, school taxes included. The rest (up to $26,411) applies to non-school levies only. Amendment 3 (2027) is not modeled."
   },
   "florida": {
     "salesTax": {
@@ -2896,18 +2898,38 @@
       "unit": "USD/year"
     },
     "millage": {
-      "source": "Florida Department of Revenue, Millage and Taxes Levied Report, countywide average total millage",
+      "source": "Florida Department of Revenue, Millage and Taxes Levied Report, countywide average total millage; City of Venice and City of North Port from the Sarasota County Tax Collector 2025 certified totals",
       "url": "https://floridarevenue.com/property/Pages/DataPortal.aspx",
       "asOf": "2025",
       "retrieved": "2026-10-23",
-      "unit": "mills"
+      "unit": "mills",
+      "cityTotals": {
+        "venice": 14.9292,
+        "north-port": 14.5104,
+        "url": "https://www.sarasotataxcollector.gov/docs/2025Millage",
+        "asOf": "2025",
+        "note": "Venice and North Port use their 2025 city totals (Sarasota County school and countywide levies plus the city levy), not the 12.7527 Sarasota County average."
+      }
     },
     "medianPrice": {
-      "source": "Florida Realtors and Stellar MLS, single-family median sale price, September 2026",
-      "url": "https://www.floridarealtors.org/newsroom/market-data",
-      "asOf": "2026-09",
-      "retrieved": "2026-10-23",
-      "unit": "USD"
+      "source": "Florida Realtors, RASM (Sarasota and Manatee) and STAR (Pinellas and Hillsborough), single-family median sale price, October 2026 closings",
+      "url": "https://www.myrasm.com/october2026",
+      "asOf": "2026-10",
+      "retrieved": "2026-12-04",
+      "unit": "USD",
+      "edition": "October 2026 closings",
+      "previous": {
+        "edition": "September 2026 closings",
+        "asOf": "2026-09",
+        "retrieved": "2026-10-23",
+        "source": "Florida Realtors and Stellar MLS, single-family median sale price, September 2026"
+      },
+      "detailUrls": {
+        "sarasota": "https://www.myrasm.com/clientuploads/Market_Statistics_PDFs/2026/October_2026/Sarasota_County_Single_Family_Homes_2026-10_Detail.pdf",
+        "manatee": "https://www.myrasm.com/clientuploads/Market_Statistics_PDFs/2026/October_2026/Manatee_County_Single_Family_Homes_2026-10_Detail.pdf",
+        "pinellas": "https://pinellasrealtor.org/wp-content/uploads/2026/11/Pinellas-STAR-Monthly-Statistics-October-2026.pdf",
+        "hillsborough": "https://pinellasrealtor.org/wp-content/uploads/2026/11/Hillsborough-STAR-Monthly-Statistics-October-2026.pdf"
+      }
     },
     "areas": {
       "manatee": {
@@ -2916,7 +2938,8 @@
         "salesTax": 0.07,
         "homeowners": 3181,
         "millage": 14.5524,
-        "median": 485000
+        "median": 499000,
+        "schoolMillage": 6.304
       },
       "hillsborough": {
         "name": "Hillsborough County",
@@ -2924,7 +2947,8 @@
         "salesTax": 0.075,
         "homeowners": 3525,
         "millage": 18.8553,
-        "median": 419450
+        "median": 425500,
+        "schoolMillage": 6.34
       },
       "pinellas": {
         "name": "Pinellas County",
@@ -2932,7 +2956,8 @@
         "salesTax": 0.07,
         "homeowners": 4063,
         "millage": 18.4941,
-        "median": 465000
+        "median": 450000,
+        "schoolMillage": 6.293
       },
       "sarasota": {
         "name": "Sarasota County",
@@ -2940,24 +2965,35 @@
         "salesTax": 0.07,
         "homeowners": 3457,
         "millage": 12.7527,
-        "median": 485000
+        "median": 490000,
+        "schoolMillage": 6.095
       },
       "venice": {
         "name": "Venice",
         "fips": "12115",
         "salesTax": 0.07,
         "homeowners": 3457,
-        "millage": 12.7527,
-        "median": 485000
+        "millage": 14.9292,
+        "median": 490000,
+        "schoolMillage": 6.095
       },
       "north-port": {
         "name": "North Port",
         "fips": "12115",
         "salesTax": 0.07,
         "homeowners": 3457,
-        "millage": 12.7527,
-        "median": 485000
+        "millage": 14.5104,
+        "median": 490000,
+        "schoolMillage": 6.095
       }
+    },
+    "schoolMillage": {
+      "source": "County school district millage, 2025 (Sarasota County Tax Collector, Manatee and Hillsborough County Property Appraisers, Pinellas County Schools)",
+      "url": "https://www.sarasotataxcollector.gov/docs/2025Millage",
+      "asOf": "2025",
+      "retrieved": "2026-12-04",
+      "unit": "mills",
+      "detail": "2025 school district millage: Sarasota County 6.0950 (Sarasota County Tax Collector 2025 certified roll); Manatee County 6.3040 (Manatee County Property Appraiser 2025 final adopted millage); Hillsborough County 6.3400 (Hillsborough County Property Appraiser final 2025 millage); Pinellas County 6.2930 (Pinellas County Schools 2025-26 final adopted rates)"
     }
   }
 }

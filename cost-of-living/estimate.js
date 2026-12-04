@@ -158,13 +158,28 @@
     return (other * fullRate + Math.min(food, base) * foodRate) / 12;
   }
 
-  function propertySide(tenure, price, rateKind, rate, homestead) {
+  // Property tax side. Legacy form: a flat `homestead` taken off the price for every mill.
+  // 2026 homestead method (Dec 2026 fix): `schoolExemption` ($25,000) comes off school mills only;
+  // the full `homestead` ($51,411) comes off non-school mills. When the area has no school
+  // millage on file, only the first $25,000 is taken off the total (the cautious reading).
+  function propertySide(tenure, price, rateKind, rate, homestead, schoolMills, schoolExemption) {
     if (tenure === 'rent') return { monthly: 0, note: 'Included in rent' };
     if (price == null || rate == null) return null;
     var annual;
-    if (rateKind === 'millage') annual = Math.max(0, price - (homestead || 0)) * rate / 1000;
-    else annual = price * rate;
-    return { monthly: annual / 12, note: '' };
+    var note = '';
+    if (rateKind === 'millage') {
+      var exempt = homestead || 0;
+      if (exempt > 0 && schoolExemption != null) {
+        if (schoolMills != null && schoolMills >= 0 && schoolMills <= rate) {
+          annual = Math.max(0, price - schoolExemption) * schoolMills / 1000 +
+            Math.max(0, price - exempt) * (rate - schoolMills) / 1000;
+        } else {
+          annual = Math.max(0, price - schoolExemption) * rate / 1000;
+          note = 'Counts only the first $' + Number(schoolExemption).toLocaleString('en-US') + ' of the homestead exemption.';
+        }
+      } else annual = Math.max(0, price - exempt) * rate / 1000;
+    } else annual = price * rate;
+    return { monthly: annual / 12, note: note };
   }
 
   function utilitiesMonthly(parts) {
@@ -385,23 +400,42 @@
         input.originEffRate,
         0
       );
+      var schoolExemption = factors.homestead && factors.homestead.schoolValue != null ? factors.homestead.schoolValue : null;
       var floridaProperty = propertySide(
         input.planFL === 'buy' ? 'own' : 'rent',
         floridaPrice,
         'millage',
         area.millage,
-        homestead
+        homestead,
+        area.schoolMillage == null ? null : area.schoolMillage,
+        schoolExemption
       );
+      var propertySources = sourceOf(factors.florida.millage).concat(sourceOf(factors.florida.schoolMillage), sourceOf(factors.homestead), sourceOf(factors.florida.medianPrice));
       if (originProperty && floridaProperty) {
         var property = moneyLine('property-tax', 'Property tax', originProperty.monthly, floridaProperty.monthly, {
           originNote: originProperty.note,
           floridaNote: floridaProperty.note,
-          sources: sourceOf(factors.florida.millage).concat(sourceOf(factors.homestead), sourceOf(factors.florida.medianPrice))
+          sources: propertySources
         });
         if (property) {
           lines.push(property);
           if (input.planFL === 'buy') notes.push('Moving within Florida? Portability can lower this.');
         }
+      } else if (floridaProperty && input.planFL === 'buy') {
+        // Current owner: the page has no way to read the property tax on the home they own now.
+        // Still show the Florida side, but keep it out of the total so the total is not skewed.
+        lines.push({
+          id: 'property-tax',
+          label: 'Property tax',
+          origin: null,
+          florida: round10(floridaProperty.monthly),
+          difference: null,
+          inTotal: false,
+          originNote: 'Your current property tax is not included, so this line is not in the total.',
+          floridaNote: floridaProperty.note,
+          sources: propertySources
+        });
+        notes.push('Moving within Florida? Portability can lower this.');
       }
     }
 
@@ -429,6 +463,8 @@
         sources: [{ name: 'U.S. Bureau of Economic Analysis, Regional Price Parities', asOf: '2024' }]
       });
     }
+
+    notes.push('Electric, water, gas, and flood insurance are not in this estimate. Providers and flood premiums depend on the address, so confirm both before you budget.');
 
     var monthly = 0;
     lines.forEach(function (line) {

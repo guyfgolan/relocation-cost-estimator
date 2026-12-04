@@ -136,7 +136,7 @@ assert.ok(sales && sales.inTotal);
 assert.ok(sales.florida < sales.origin);
 const property = line(result, 'property-tax');
 const sarasotaRate = factors.florida.areas.sarasota.millage;
-const sarasotaHome = estimate.propertySide('own', factors.florida.areas.sarasota.median, 'millage', sarasotaRate, factors.homestead.value);
+const sarasotaHome = estimate.propertySide('own', factors.florida.areas.sarasota.median, 'millage', sarasotaRate, factors.homestead.value, factors.florida.areas.sarasota.schoolMillage, factors.homestead.schoolValue);
 assert.strictEqual(property.origin, 0);
 assert.strictEqual(property.originNote, 'Included in rent');
 assert.strictEqual(property.florida, estimate.round10(sarasotaHome.monthly));
@@ -158,7 +158,11 @@ const sarasotaNoHome = estimate.propertySide('own', factors.florida.areas.saraso
 assert.strictEqual(line(noPrimary, 'property-tax').florida, estimate.round10(sarasotaNoHome.monthly));
 
 const owned = estimate.buildEstimate(Object.assign({}, base, { ownNow: 'own' }), factors);
-assert.strictEqual(line(owned, 'property-tax'), undefined);
+// Dec 2026 fix: a current owner still sees the Florida tax line, kept out of the total.
+assert.ok(line(owned, 'property-tax'));
+assert.strictEqual(line(owned, 'property-tax').florida, estimate.round10(sarasotaHome.monthly));
+assert.strictEqual(line(owned, 'property-tax').origin, null);
+assert.strictEqual(line(owned, 'property-tax').inTotal, false);
 
 const floodFactors = JSON.parse(JSON.stringify(factors));
 floodFactors.florida.flood = {

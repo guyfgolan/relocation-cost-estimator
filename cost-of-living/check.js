@@ -261,6 +261,7 @@ const FACTOR_BLOCKS = [
   ['florida', 'salesTax'],
   ['florida', 'homeInsurance'],
   ['florida', 'millage'],
+  ['florida', 'schoolMillage'],
   ['florida', 'medianPrice']
 ];
 
@@ -278,6 +279,11 @@ function checkFactors(config) {
   });
   if (!/^\d{4}-\d{2}-\d{2}$/.test(config.gas.asOf)) fail('gas snapshot date');
   if (config.homestead.value !== 51411) fail('homestead amount');
+  if (config.homestead.schoolValue !== 25000) fail('homestead school amount');
+  Object.keys(config.florida.areas).forEach(function (id) {
+    const area = config.florida.areas[id];
+    if (!(area.schoolMillage > 0 && area.schoolMillage < area.millage)) fail('school millage for ' + id);
+  });
   return config;
 }
 
